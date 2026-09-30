@@ -1,0 +1,17 @@
+<div class="page-header">
+  <h1>{{ id ? 'Editar cliente' : 'Novo cliente' }}</h1>
+</div>
+
+<form class="card" (ngSubmit)="save()">
+  <div class="form-field">
+    <label for="nome_cliente">Nome do cliente</label>
+    <input type="text" id="nome_cliente" [(ngModel)]="client.nome_cliente" name="nome_cliente" required />
+  </div>
+
+  <p *ngIf="erro" style="color: #c0392b">{{ erro }}</p>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a routerLink="/clientes" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>

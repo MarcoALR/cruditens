@@ -1,0 +1,28 @@
+<div class="page-header">
+  <h1>{{ id ? 'Editar item' : 'Novo item' }}</h1>
+</div>
+
+<form class="card" (ngSubmit)="save()">
+  <div class="form-field">
+    <label for="nome_item">Nome do item</label>
+    <input type="text" id="nome_item" [(ngModel)]="item.nome_item" name="nome_item" />
+  </div>
+
+  <div class="form-field">
+    <label for="cod_cliente">Cliente</label>
+    <select id="cod_cliente" [(ngModel)]="item.cod_cliente" name="cod_cliente">
+      <option [ngValue]="null">Sem cliente</option>
+      <option *ngFor="let client of clients" [ngValue]="client.codigo_cliente">
+        {{ client.nome_cliente }}
+      </option>
+    </select>
+    <a routerLink="/clientes/novo">Cadastrar cliente</a>
+  </div>
+
+  <p *ngIf="erro" style="color: #c0392b">{{ erro }}</p>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a routerLink="/itens" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>

@@ -6,15 +6,6 @@ export interface User {
   status: boolean;
   created_at: Date;
 }
-export interface itens_venda {
-  id: number;
-  nome_item: string;
-  cod_cliente: string;
-}
-export interface clientes {
-  codigo_cliente: number;
-  nome_cliente: string;
-}
 
 export interface UserFilters {
   name?: string;
