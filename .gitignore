@@ -7,11 +7,6 @@
 frontend/.angular/
 frontend/out-tsc/
 
-# Environment variables
-**/.env
-**/.env.*
-!**/.env.example
-
 # Logs
 npm-debug.log*
 yarn-debug.log*
